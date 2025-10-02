@@ -6,7 +6,6 @@ import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.math.BigInteger;
 import java.time.Duration;
 
 public class OrderPage extends BasePage {
@@ -49,6 +48,9 @@ public class OrderPage extends BasePage {
     @FindBy(xpath = ".//div[@class='Order_Buttons__1xGrp']/button[text()='Заказать']")
     private WebElement buttonOrder;
 
+    @FindBy(xpath = ".//button[text()='Посмотреть статус']")
+    private WebElement buttonStatus;
+
 
     public String headerText() {
         return headerTest.getText();
@@ -76,6 +78,12 @@ public class OrderPage extends BasePage {
         new WebDriverWait(driver, Duration.ofSeconds(3))
                 .until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//div[text()='Хотите оформить заказ?']")));
         driver.findElement(By.xpath(".//button[text()='Да']")).click();
+        new WebDriverWait(driver, Duration.ofSeconds(3))
+                .until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//div[@class='Order_ModalHeader__3FDaJ']")));
+    }
+
+    public String getTextButtonStatus() {
+       return buttonStatus.getText();
     }
 
 }
